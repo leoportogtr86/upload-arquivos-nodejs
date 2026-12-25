@@ -28,3 +28,5 @@ yarn-error.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
+# Uploaded files (never commit user data)
+/src/uploads/

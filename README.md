@@ -104,3 +104,11 @@ node index.js
 
 Esse exemplo simples configura um servidor Node.js usando Express e Multer para gerenciar o upload de arquivos. O
 arquivo enviado será armazenado na pasta `uploads` com um nome único gerado a partir do timestamp atual.
+## Segurança do exemplo
+
+- Desenvolvido para uso local: por padrão escuta apenas em `127.0.0.1:3000`.
+- Um arquivo por formulário, sem campos adicionais, até 10 MiB.
+- O arquivo recebe um UUID aleatório; o nome original é apresentado apenas como texto, não HTML.
+- Arquivos ficam em `src/uploads/`, fora da pasta pública e ignorados pelo Git; o servidor cria a pasta automaticamente.
+- Use Node.js 20 ou superior e execute `npm test` para testar uploads válidos, nomes com marcação, tamanho máximo e formulários inválidos.
+- Para publicar em uma rede, adicione autenticação/autorização, quota total de armazenamento, limitação de requisições e análise de arquivos. O limite por upload não é uma quota total e arquivos não são verificados como seguros.
